@@ -1,0 +1,26 @@
+/* Liminal: own page layout and basic element styles, no third-party template. */
+html { text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; }
+img { max-width: 100%; vertical-align: middle; }
+address { font-style: normal; margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; }
+dd { margin-left: 0; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+[hidden] { display: none !important; }
+.site-width { width: 100%; margin-inline: auto; padding-inline: 15px; }
+.layout-columns { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: 30px; }
+.layout-columns > * { grid-column: span 12; min-width: 0; }
+.layout-center { align-items: center; }
+@media (min-width: 768px) {
+  .layout-columns > .half-medium { grid-column: span 6; }
+  .layout-columns > .third-medium { grid-column: span 4; }
+}
+@media (min-width: 992px) {
+  .layout-columns > .third-wide { grid-column: span 4; }
+  .layout-columns > .wide-main { grid-column: span 7; }
+  .layout-columns > .wide-side { grid-column: span 5; }
+}
