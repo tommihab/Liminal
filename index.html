@@ -1,6 +1,29 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Liminal e.V. schafft Räume für Begegnung, Entwicklung und Orientierung in Übergangsphasen."><title>Startseite | Liminal e.V.</title><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/liminal.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Liminal e.V. schafft Räume für Begegnung, Entwicklung und Orientierung in Übergangsphasen."><title>Startseite | Liminal e.V.</title><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/liminal.css"><style>
+/* Homepage entrance: one short sequence, with the original final positions. */
+@keyframes liminal-ring-entrance-a {
+  from { transform:rotate(-52deg); }
+  to { transform:rotate(38deg); }
+}
+@keyframes liminal-ring-entrance-b {
+  from { transform:rotate(62deg); }
+  to { transform:rotate(-28deg); }
+}
+@keyframes liminal-copy-entrance {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before { animation:liminal-ring-entrance-a 1.15s cubic-bezier(.22,1,.36,1) .04s backwards; }
+  .hero::after { animation:liminal-ring-entrance-b 1.25s cubic-bezier(.22,1,.36,1) .10s backwards; }
+  .hero .hgroup { animation:liminal-copy-entrance .75s cubic-bezier(.22,1,.36,1) .08s backwards; }
+  .hero .big { animation:liminal-copy-entrance .75s cubic-bezier(.22,1,.36,1) .20s backwards; }
+  .hero .button { animation:liminal-copy-entrance .65s cubic-bezier(.22,1,.36,1) .32s backwards; }
+  .hero .button:focus { animation:none; }
+}
+</style>
+</head>
 <body><a class="skip" href="#main">Zum Inhalt springen</a><div class="page">
 <header class="page-header"><div class="navigation-wrap"><nav class="site-navigation" aria-label="Hauptnavigation"><div class="navigation-inner site-width"><a class="site-brand" href="index.html"><img src="images/liminal-logo.png" alt="Liminal e.V." width="2172" height="724"></a><button type="button" class="navigation-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Menü öffnen"><span></span><span></span><span></span></button><ul class="navigation-links" id="navlinks"><li><a href="index.html" aria-current="page">Startseite</a></li><li><a href="about.html">Über uns</a></li><li><a href="arbeitsbereiche.html">Arbeitsbereiche</a></li><li><a href="wissen.html">Wissen &amp; Forschung</a></li><li><a href="mitglieder.html">Mitglieder</a></li><li><a href="mitmachen.html">Mitmachen</a></li><li><a href="contacts.html">Kontakt</a></li></ul></div></nav></div></header>
 <main id="main"><section class="hero-panel hero"><div class="site-width"><div class="hero-copy"><div class="hgroup"><h1>Räume für Übergänge<br>und Entwicklung.</h1></div><p class="big">Wir gestalten Übergänge, stärken Menschen bei sozialen und gesundheitlichen Herausforderungen und fördern internationalen Dialog.</p><a class="button button-primary" href="about.html">Liminal kennenlernen <span aria-hidden="true">→</span></a></div></div></section>
