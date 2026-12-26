@@ -107,3 +107,4 @@ html { scroll-padding-top:104px; }
  .picnic-photo{max-width:500px;width:100%;margin-inline:auto}
  .picnic-photo img{aspect-ratio:4/5}
 }
+.legal-content .engagement-intro + h2{margin-top:42px}
