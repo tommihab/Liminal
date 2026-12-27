@@ -55,6 +55,20 @@ html { scroll-padding-top:104px; }
 .navigation-links li:last-child { margin-left:8px; }
 .navigation-links li:last-child a { padding:11px 20px; border-radius:9px; background:var(--purple); color:white; box-shadow:0 4px 12px #44207022; }
 .navigation-links li:last-child a:hover,.navigation-links li:last-child a[aria-current=page] { background:#68409a; color:white; }
+.navigation-links { position:relative; isolation:isolate; }
+.navigation-links .navigation-halo {
+  position:absolute;
+  inset:0 auto auto 0;
+  z-index:1;
+  pointer-events:none;
+  border:1px solid #8648c359;
+  border-radius:9px;
+  background:#8648c329;
+}
+.navigation-links.is-navigating li:not(:last-child) a:is(:hover,[aria-current=page]) {
+  background:transparent;
+  transition:none;
+}
 .navigation-toggle { border:1px solid #e6d9ef; border-radius:10px; background:#f7f2fa; padding:8px 10px; }
 .navigation-toggle span { width:23px; height:2px; margin:5px 0; border-radius:2px; transition:transform .18s,opacity .18s; }
 .navigation-toggle[aria-expanded=true] span:first-child { transform:translateY(7px) rotate(45deg); }

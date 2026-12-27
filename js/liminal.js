@@ -3,6 +3,52 @@ const button=document.querySelector('.navigation-toggle');
 const nav=document.getElementById('navlinks');
 if(button&&nav){function setOpen(open){nav.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');}button.addEventListener('click',()=>setOpen(button.getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){setOpen(false);button.focus();}});nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});}
 
+// Animate ordinary desktop navigation while keeping the links usable on their own.
+const animatedNavigation = window.matchMedia('(min-width: 1021px) and (prefers-reduced-motion: no-preference)');
+if (nav && typeof nav.animate === 'function') {
+  let navigating = false;
+  nav.addEventListener('click', async event => {
+    const destination = event.target.closest('a[href]');
+    const current = nav.querySelector('[aria-current="page"]');
+    if (!destination || destination === current || !animatedNavigation.matches ||
+        event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    if (navigating) return;
+    navigating = true;
+
+    const halo = document.createElement('li');
+    halo.className = 'navigation-halo';
+    halo.setAttribute('aria-hidden', 'true');
+    const start = (current || destination).getBoundingClientRect();
+    const end = destination.getBoundingClientRect();
+    const origin = nav.getBoundingClientRect();
+    const frame = (rect, opacity) => ({
+      transform: `translate(${rect.left - origin.left}px, ${rect.top - origin.top}px)`,
+      width: `${rect.width}px`,
+      height: `${rect.height}px`,
+      opacity
+    });
+    nav.prepend(halo);
+    nav.classList.add('is-navigating');
+    function reset() {
+      halo.remove();
+      nav.classList.remove('is-navigating');
+      navigating = false;
+      window.removeEventListener('pageshow', reset);
+    }
+    const animation = halo.animate(
+      [frame(start, current ? 1 : 0), frame(end, 1)],
+      { duration: 210, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+    );
+    await animation.finished.catch(() => {});
+    window.addEventListener('pageshow', reset, { once: true });
+    window.setTimeout(reset, 1500);
+    window.location.assign(destination.href);
+  });
+}
+
 // Kontaktformular: ausschließlich an einen konfigurierten Formspree-HTTPS-Endpunkt senden.
 const contactForm=document.getElementById('contact-form');
 if(contactForm){
