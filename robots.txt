@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liminal-association.com/sitemap.xml
