@@ -82,18 +82,30 @@ html { scroll-padding-top:104px; }
 .hero .button { border-radius:10px; padding:15px 25px; box-shadow:0 8px 22px #44207023; }
 .hero::before,.hero::after { content:""; position:absolute; z-index:1; pointer-events:none; border-radius:50%; width:clamp(280px,35vw,535px); aspect-ratio:1; border:clamp(26px,4.1vw,62px) solid; transform-origin:center; }
 .hero::before { top:-3%; right:7%; border-color:#563180 #563180 #563180 transparent; transform:rotate(38deg); opacity:.82; box-shadow:inset 0 0 34px #fff5; }
-.hero::after { bottom:-16%; right:-4%; border-color:#a96de0 transparent #a96de0 #a96de0; transform:rotate(-28deg); opacity:.7; }
+.hero::after { bottom:-16%; right:-4%; z-index:0; border-color:#a96de0 transparent #a96de0 #a96de0; transform:rotate(-28deg); opacity:.7; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero::before,.hero::after {
+  .hero::before {
     animation:hero-ring-turn 850ms cubic-bezier(.22,1,.36,1) backwards;
   }
-  .hero::after { animation-delay:140ms; }
+  .hero::after {
+    animation:hero-ring-weave 1250ms ease-in-out 140ms backwards;
+  }
 }
 
 @keyframes hero-ring-turn {
   from { rotate:-90deg; }
   to { rotate:0deg; }
+}
+
+@keyframes hero-ring-weave {
+  /* The lower ring passes in front, then changes layer as its gap turns inward. */
+  0% { rotate:-90deg; translate:0 0; z-index:1; }
+  55% { rotate:-24deg; translate:-3% -5%; z-index:1; }
+  61% { z-index:1; }
+  62% { z-index:0; }
+  79% { rotate:14deg; translate:0 -4%; z-index:0; }
+  100% { rotate:0deg; translate:0 0; z-index:0; }
 }
 .page-banner { position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(110deg,#f9f5fc,#eee3f7 76%,#e2cef4); padding:76px 0; }
 .page-banner .site-width { position:relative; z-index:2; }
