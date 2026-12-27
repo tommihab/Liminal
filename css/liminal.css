@@ -21,6 +21,7 @@
 .value-top::after,.value-bottom::before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:2px;height:calc(var(--value-rail) + 2px);background:var(--value-line);pointer-events:none}
 .value-top::after{top:100%}
 .value-bottom::before{bottom:100%}
+@media(min-width:901px){.value-nature{grid-column:2;margin-top:var(--value-rail)}}
 .values-bridge{grid-column:1/-1;min-height:132px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(var(--value-line),var(--value-line)) center/2px 100% no-repeat}
 .values-bridge::before,.values-bridge::after{content:"";position:absolute;left:calc((100% - 2 * var(--value-gap))/6);right:calc((100% - 2 * var(--value-gap))/6);height:2px;background:var(--value-line);pointer-events:none}
 .values-bridge::before{top:var(--value-rail)}
