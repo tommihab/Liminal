@@ -12,7 +12,7 @@
 
 /* Vernetzte Vereinswerte: symmetrische Schienen mit exakt ausgerichteten Anschlüssen. */
 .values-section{background:#fff}
-.values-network{--value-gap:24px;--value-rail:20px;--value-line:#cdb3e5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--value-gap);row-gap:0;position:relative;max-width:1080px;margin:0 auto}
+.values-network{--value-gap:24px;--value-rail:20px;--value-line:#cdb3e5;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--value-gap);row-gap:0;position:relative;max-width:1080px;margin:0 auto}
 .value-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:188px;padding:24px;background:#fff;border:1px solid #e1d5eb;border-radius:12px;box-shadow:0 6px 24px #4420700a;z-index:1}
 .value-icon{width:45px;height:45px;display:grid;place-items:center;background:#f4edf9;color:#7540ab;border-radius:12px;margin-bottom:14px}
 .value-icon svg{width:25px;height:25px}
@@ -21,11 +21,11 @@
 .value-top::after,.value-bottom::before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:2px;height:calc(var(--value-rail) + 2px);background:var(--value-line);pointer-events:none}
 .value-top::after{top:100%}
 .value-bottom::before{bottom:100%}
-@media(min-width:901px){.value-nature{grid-column:2;margin-top:var(--value-rail)}}
+@media(min-width:901px){.value-top{grid-column:span 4}.value-bottom{grid-column:span 3}}
 .values-bridge{grid-column:1/-1;min-height:132px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(var(--value-line),var(--value-line)) center/2px 100% no-repeat}
 .values-bridge::before,.values-bridge::after{content:"";position:absolute;left:calc((100% - 2 * var(--value-gap))/6);right:calc((100% - 2 * var(--value-gap))/6);height:2px;background:var(--value-line);pointer-events:none}
 .values-bridge::before{top:var(--value-rail)}
-.values-bridge::after{bottom:var(--value-rail)}
+.values-bridge::after{bottom:var(--value-rail);left:calc((100% - 3 * var(--value-gap))/8);right:calc((100% - 3 * var(--value-gap))/8)}
 .values-hub{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-height:58px;min-width:190px;padding:12px 32px;border:1px solid #cdb3e5;background:#f3eafa;border-radius:100px;color:var(--purple);font-weight:700;font-size:1.12rem;line-height:1.35;white-space:nowrap;box-shadow:0 4px 14px #4420700e}
 @media(max-width:900px){
  .values-network{grid-template-columns:1fr;gap:18px;padding:0 8px}
