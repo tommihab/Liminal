@@ -14,7 +14,7 @@
 .values-section {
   background:
     linear-gradient(180deg,#fcf8f2a6 0%,#f2e9da30 38%,#f2e9da4d 100%),
-    #f2e9da url("../images/values-sand-drift.jpg") center/cover no-repeat;
+    #f2e9da url("../images/values-sand-ripples-gradient.jpg") center / max(100%, 900px) 100% no-repeat;
 }
 .values-network{--value-gap:24px;--value-rail:20px;--value-line:#cdb3e5;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--value-gap);row-gap:0;position:relative;max-width:1080px;margin:0 auto}
 .value-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:188px;padding:24px;background:#fff;border:1px solid #e1d5eb;border-radius:12px;box-shadow:0 6px 24px #4420700a;z-index:1}
